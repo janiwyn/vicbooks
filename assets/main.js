@@ -8,6 +8,7 @@ const CONFIG = {
   calendly: '',   // e.g. 'https://calendly.com/your-name/15min'
   linkedin: 'https://www.linkedin.com/in/nankumba-victoria-144388234',
   fiverr:   'https://lnkd.in/d-jg2wX3',
+  whatsapp: '256756693911', // number the form's "Send on WhatsApp" button messages (country code, no + or 0)
 };
 
 (() => {
@@ -380,17 +381,34 @@ const CONFIG = {
     status.textContent = msg;
     status.style.color = kind === 'error' ? '#F2A99C' : kind === 'ok' ? 'var(--mint)' : '';
   };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (sending) return;
+  const validate = needEmail => {
     let ok = true;
     $$('[required]', form).forEach(f => {
       const field = f.closest('.field');
-      const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+      const isEmail = f.type === 'email';
+      const bad = isEmail
+        ? (needEmail || f.value.trim()) && !/^\S+@\S+\.\S+$/.test(f.value)
+        : !f.value.trim();
       field.classList.remove('invalid'); void field.offsetWidth;
       if (bad) { field.classList.add('invalid'); ok = false; }
     });
-    if (!ok) { setStatus('Please add your name, a valid email and a message.', 'error'); return; }
+    return ok;
+  };
+
+  // WhatsApp: opens a chat with the message typed in, the visitor just taps Send.
+  $('#sendWa').addEventListener('click', () => {
+    if (!validate(false)) { setStatus('Please add your name and a message.', 'error'); return; }
+    const d = Object.fromEntries(new FormData(form));
+    const text = `Hello Victoria, I'm ${d.name.trim()}.\n\n${d.message.trim()}\n\nSoftware: ${d.software}` +
+      (d.plan ? `\nPackage: ${d.plan}` : '') + (d.email ? `\nEmail: ${d.email}` : '');
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    setStatus('Opening WhatsApp… just tap Send there.', 'ok');
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    if (!validate(true)) { setStatus('Please add your name, a valid email and a message.', 'error'); return; }
     const d = Object.fromEntries(new FormData(form));
     if (d._honey) return; // spam bot filled the hidden field
     const subject = 'VICBOOKS enquiry from ' + d.name;

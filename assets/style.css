@@ -378,6 +378,15 @@ a.lt-row,a.lt-row span,a.lt-row em{transition:color .3s,background .3s,border-co
 .ico-mail{background:linear-gradient(135deg,var(--gold),#c8902b)}
 .ico-in{background:#0A66C2}
 .ico-fv{background:#1DBF73}
+.ico-wa{background:#25D366}
+.wa-nums{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 'Public Sans',sans-serif;color:#fff;background:#25D366;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;box-shadow:0 10px 30px -12px rgba(37,211,102,.7);transition:background .25s,transform .25s var(--ease)}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-2px)}
+.btn-wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn-wa svg{width:20px;height:20px}
+.form-hint{font-size:13px;color:var(--on-dark-2);margin:-4px 0 0}
+.form-hint b{color:#fff;font-weight:600}
 .links a{color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere;text-align:right}
 .links a:hover{color:var(--gold)}
 .form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px}

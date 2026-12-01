@@ -346,6 +346,7 @@
       <a href="#" data-link="calendly" class="btn-gold magnetic reveal">Book a free call <i class="arr">↗</i></a>
       <ul class="links reveal">
         <li><span class="ico ico-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="lbl">Email</span><a href="#" data-link="email">[her email]</a></li>
+        <li><span class="ico ico-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg></span><span class="lbl">WhatsApp</span><span class="wa-nums"><a href="https://wa.me/256756693911" target="_blank" rel="noopener">0756 693 911</a><a href="https://wa.me/256763633294" target="_blank" rel="noopener">0763 633 294</a></span></li>
         <li><span class="ico ico-in" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5.3 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.6 9h3.4v11.5H3.6zM9.2 9h3.3v1.6h.05c.46-.87 1.58-1.8 3.26-1.8 3.48 0 4.12 2.3 4.12 5.27v6.43h-3.4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.18 1.48-2.18 3v5.8H9.2z"/></svg></span><span class="lbl">LinkedIn</span><a href="#" data-link="linkedin" target="_blank" rel="noopener">[LinkedIn profile]</a></li>
         <li><span class="ico ico-fv" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.4 9.3H9.9v-.6c0-1.1.45-1.6 1.55-1.6h1.25V3.8h-1.6C7.9 3.8 6.4 5.4 6.4 8.4v.9H4.3v3.2h2.1v8h3.5v-8h3.8v8h3.5V9.3z"/><circle cx="17.6" cy="5.6" r="2" fill="currentColor"/></svg></span><span class="lbl">Fiverr</span><a href="#" data-link="fiverr" target="_blank" rel="noopener">[Fiverr profile]</a></li>
       </ul>
@@ -359,7 +360,11 @@
       </div>
       <div class="field"><textarea name="message" id="f-msg" rows="4" placeholder=" " required></textarea><label for="f-msg">How can I help?</label></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button type="submit" class="btn-gold magnetic"><span class="btn-label">Send message</span> <i class="arr">↗</i></button>
+      <div class="form-actions">
+        <button type="submit" class="btn-gold magnetic"><span class="btn-label">Send message</span> <i class="arr">↗</i></button>
+        <button type="button" class="btn-wa" id="sendWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>Send on WhatsApp</button>
+      </div>
+      <p class="form-hint">No email? Fill in your name and message, then tap <b>Send on WhatsApp</b>.</p>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
